@@ -423,6 +423,14 @@ scanwins(void)
 	unsigned int i, nwins;
 	Window dw1, dw2, *wins;
 
+  /*
+  * These root properties survive a window-manager restart.
+  * Rebuild them from the windows found below instead of appending
+  * duplicate window IDs.
+  */
+  XDeleteProperty(dpy, rp_glob_screen.root, _net_client_list);
+  XDeleteProperty(dpy, rp_glob_screen.root, _net_client_list_stacking);
+
 	XQueryTree(dpy, rp_glob_screen.root, &dw1, &dw2, &wins, &nwins);
 	PRINT_DEBUG(("windows: %d\n", nwins));
 
